@@ -1,0 +1,121 @@
+/* GPU-accelerated 60fps animations (transform & opacity only) */
+
+@keyframes sb-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sb-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.82, 0.82, 1) translate3d(0, 10px, 0);
+  }
+  70% {
+    opacity: 1;
+    transform: scale3d(1.03, 1.03, 1) translate3d(0, -1px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sb-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sb-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(44px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sb-bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.75, 0.75, 1) translate3d(0, 22px, 0);
+  }
+  55% {
+    opacity: 1;
+    transform: scale3d(1.05, 1.05, 1) translate3d(0, -6px, 0);
+  }
+  80% {
+    transform: scale3d(0.98, 0.98, 1) translate3d(0, 2px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sb-fade-out {
+  from {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+  to {
+    opacity: 0;
+    transform: scale3d(0.96, 0.96, 1);
+  }
+}
+
+@keyframes sb-shrink-out {
+  from {
+    opacity: 1;
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: scale3d(0.85, 0.72, 1) translate3d(0, -12px, 0);
+  }
+}
+
+.sb-bubble {
+  will-change: transform, opacity;
+}
+
+.sb-enter-fade {
+  animation: sb-fade-in var(--bubble-anim-duration, 300ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sb-enter-pop {
+  animation: sb-pop-in var(--bubble-anim-duration, 300ms) cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.sb-enter-slide-left {
+  animation: sb-slide-in-left var(--bubble-anim-duration, 300ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sb-enter-slide-right {
+  animation: sb-slide-in-right var(--bubble-anim-duration, 300ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sb-enter-bounce {
+  animation: sb-bounce-in var(--bubble-anim-duration, 360ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sb-exit-fade {
+  animation: sb-fade-out var(--bubble-anim-duration, 280ms) ease-in forwards;
+}
+
+.sb-exit-slide {
+  animation: sb-shrink-out var(--bubble-anim-duration, 280ms) ease-in forwards;
+}

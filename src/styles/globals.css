@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Mode Transparan Murni untuk OBS Browser Source (/overlay) */
+html.overlay-mode,
+html.overlay-mode body,
+html.overlay-mode #root {
+  background: transparent !important;
+  overflow: hidden;
+}
+
+/* Pola papan catur transparan untuk simulasi latar OBS di Dashboard Live Preview */
+.checkerboard-bg {
+  background-color: #161b26;
+  background-image:
+    linear-gradient(45deg, #1f2737 25%, transparent 25%),
+    linear-gradient(-45deg, #1f2737 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1f2737 75%),
+    linear-gradient(-45deg, transparent 75%, #1f2737 75%);
+  background-size: 20px 20px;
+  background-position:
+    0 0,
+    0 10px,
+    10px -10px,
+    -10px 0px;
+}
+
+/* Kelas standar Bubble Chat berbasis CSS Variables agar mudah dikustomisasi via Custom CSS */
+.sb-bubble {
+  background: var(--bubble-bg, rgba(15, 23, 42, 0.85));
+  color: var(--bubble-text, #f8fafc);
+  border-radius: var(--bubble-radius, 16px);
+  padding: var(--bubble-padding, 12px);
+  backdrop-filter: blur(var(--bubble-blur, 10px));
+  -webkit-backdrop-filter: blur(var(--bubble-blur, 10px));
+  border: var(--bubble-border-width, 1px) solid var(--bubble-border-color, #334155);
+  box-shadow: var(--bubble-shadow, 0 6px 18px rgba(0, 0, 0, 0.38));
+  font-family: var(--bubble-font-family, "Plus Jakarta Sans", system-ui, sans-serif);
+  font-weight: var(--bubble-font-weight, 400);
+  transition: background 150ms ease, border-radius 150ms ease, padding 150ms ease;
+}
+
+.sb-username {
+  font-size: var(--bubble-name-size, 14px);
+  font-weight: 700;
+}
+
+.sb-message {
+  font-size: var(--bubble-msg-size, 14px);
+  line-height: 1.4;
+}
